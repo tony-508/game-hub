@@ -14,7 +14,11 @@ function App() {
       <GridItem area={'nav'}>
         <NavBar />
       </GridItem>
-      <GridItem display={{ base: 'none', lg: 'block' }} area={'aside'}>
+      <GridItem
+        display={{ base: 'none', lg: 'block' }}
+        area={'aside'}
+        padding={5}
+      >
         <GenreList />
       </GridItem>
       <GridItem area={'main'}>
