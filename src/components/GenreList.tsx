@@ -9,6 +9,7 @@ interface Props {
 
 const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
   const { data, isLoading, error } = useGenres();
+  const badGenres = ['Fighting', 'Sports', 'Shooter'];
 
   if (error) return null;
 
@@ -16,24 +17,26 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
 
   return (
     <List.Root listStyle={'none'}>
-      {data.map((genre) => (
-        <List.Item key={genre.id} paddingY={'5px'}>
-          <HStack>
-            <Image
-              boxSize={'32px'}
-              borderRadius={8}
-              src={getCroppedImageUrl(genre.image_background)}
-            />
-            <Link
-              fontWeight={genre.id === selectedGenre?.id ? 'bold' : 'normal'}
-              onClick={() => onSelectGenre(genre)}
-              fontSize={'lg'}
-            >
-              {genre.name}
-            </Link>
-          </HStack>
-        </List.Item>
-      ))}
+      {data
+        .filter((genre) => !badGenres.includes(genre.name))
+        .map((genre) => (
+          <List.Item key={genre.id} paddingY={'5px'}>
+            <HStack>
+              <Image
+                boxSize={'32px'}
+                borderRadius={8}
+                src={getCroppedImageUrl(genre.image_background)}
+              />
+              <Link
+                fontWeight={genre.id === selectedGenre?.id ? 'bold' : 'normal'}
+                onClick={() => onSelectGenre(genre)}
+                fontSize={'lg'}
+              >
+                {genre.name}
+              </Link>
+            </HStack>
+          </List.Item>
+        ))}
     </List.Root>
   );
 };
