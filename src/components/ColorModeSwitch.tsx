@@ -1,4 +1,4 @@
-import { HStack } from '@chakra-ui/react';
+import { HStack, Text } from '@chakra-ui/react';
 import { ColorModeButton, useColorMode } from './ui/color-mode';
 
 const ColorModeSwitch = () => {
@@ -7,8 +7,8 @@ const ColorModeSwitch = () => {
   return (
     <HStack>
       <ColorModeButton />
-      {colorMode === 'dark' && <p>Dark Mode</p>}
-      {colorMode === 'light' && <p>Light Mode</p>}
+      {colorMode === 'dark' && <Text whiteSpace={'nowrap'}>Dark Mode</Text>}
+      {colorMode === 'light' && <Text whiteSpace={'nowrap'}>Light Mode</Text>}
     </HStack>
   );
 };
