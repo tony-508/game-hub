@@ -56,6 +56,7 @@ function App() {
               lg: 'row',
             }}
             marginTop={5}
+            marginRight={5}
           >
             <PlatformSelector
               selectedPlatform={gameQuery.platform}
