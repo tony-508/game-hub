@@ -13,8 +13,9 @@ const NavBar = ({ onSearch }: Props) => {
       backgroundColor={'bg.panel'}
       padding={'10px'}
       pos={'fixed'}
-      width="90vw"
+      width="100vw"
       zIndex="sticky"
+      paddingX={{ lg: 10 }}
     >
       <Image src={logo} boxSize={'60px'} />
       <SearchInput onSearch={onSearch} />
