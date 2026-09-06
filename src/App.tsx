@@ -40,13 +40,14 @@ function App() {
         area={'aside'}
         padding={5}
         marginRight={5}
+        marginTop={20}
       >
         <GenreList
           selectedGenre={gameQuery.genre}
           onSelectGenre={(genre) => setGameQuery({ ...gameQuery, genre })}
         />
       </GridItem>
-      <GridItem area={'main'}>
+      <GridItem area={'main'} marginTop={'100px'}>
         <Box paddingLeft={4}>
           <GameHeading gameQuery={gameQuery} />
 

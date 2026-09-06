@@ -9,7 +9,13 @@ interface Props {
 
 const NavBar = ({ onSearch }: Props) => {
   return (
-    <HStack padding={'10px'}>
+    <HStack
+      backgroundColor={'bg.panel'}
+      padding={'10px'}
+      pos={'fixed'}
+      width="100vw"
+      zIndex="sticky"
+    >
       <Image src={logo} boxSize={'60px'} />
       <SearchInput onSearch={onSearch} />
       <ColorModeSwitch />
